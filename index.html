@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS_PJ_2</title>
+
+      
+             <!-- css style -->
+
+
+<style>
+  *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+   :root {
+      --color: rgba(255, 255, 255, 0.782);
+      --spacing: 10px;
+      --blur: 0px;
+    }
+
+  body{
+    width: 100%;
+    height: 100vh;
+    background-image: url('https://sgimage.netmarble.com/images/netmarble/sololv/20240105/skll1704431026489.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .main{
+    & h1{
+      text-align: center;
+      
+      font-size: 3.6rem;
+      word-spacing: 1rem;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.855);
+     text-decoration: underline;
+      /* text-decoration-color: rgb(87, 85, 85);
+      text-decoration-thickness: calc(0.4rem); */
+      
+    }
+    
+    & input{
+      width: 11rem;
+     
+      color: black;
+      
+    }
+  }
+  
+  .input{
+    margin-top: 2rem;
+    width: 70%;
+    margin-left: 15%;
+    display: flex;
+    flex-direction: row;
+    font-size: 1.85rem;
+    font-weight: 700;
+    justify-content: space-around;
+  }
+  .images{
+    border: 5px solid gray;
+    position: fixed;
+    left: 30%;
+    top: 30%;
+    background-color: var(--color);
+    & img{
+      padding: var(--spacing);
+      width: 34rem;
+      height: 20rem;
+      filter: blur(var(--blur));
+    }
+  }
+
+  .color{
+    width: auto;
+    
+  }
+</style>
+
+</head>        
+
+
+             <!-- HTML content -->
+
+
+
+<body>
+  <div class="main">
+    <h1>image blur feature</h1>
+    <div class="input">
+      <div>
+        <label for="spacing">Spacing:</label>
+        <input type="range" name="spacing" id="spacing" min="0" max="100" value="10" data-sizing="px">
+      </div>
+      <div>
+        <label for="blur">Blur</label>
+        <input type="range" name="blur" id="blur" min="0" max="100" value="0" data-sizing="px">
+      </div>
+      <div class="color">
+        <label for="color">Color</label>
+        <input type="color" name="color" id="color" value=rgba(255,255,255,0.752)>
+      </div>
+    </div>
+    <div class="images">
+      <img src="https://sgimage.netmarble.com/images/netmarble/sololv/20240105/kpf91704430388393.jpg" alt="">
+    </div>
+    
+  </div>
+
+
+                  <!-- javascript code -->
+
+                  
+   <script>
+       
+       function change(){
+        const suffix=this.dataset.sizing || ""
+        document.documentElement.style.setProperty(`--${this.name}`,this.value+suffix);
+       }
+
+    const inputs=document.querySelectorAll('.input input')
+    inputs.forEach((input)=>{
+      input.addEventListener('change',change)
+      input.addEventListener('mousemove',change)
+    })
+   </script>
+  
+</body>
+</html>
